@@ -121,7 +121,7 @@ footer{background:var(--fuji);color:#fff;text-align:center;font-size:14px}
 </header>
 
 <nav><div class="scroll">
-<a href="#plan">日ごとの予定</a><a href="#spots">行きたい所</a><a href="#check">持ち物・確認</a><a href="#tips">道中の注意</a>
+<a href="#plan">日ごとの予定</a><a href="#spots">行きたい所</a><a href="#check">持ち物・確認</a><a href="#gift">お土産リスト</a><a href="#tips">道中の注意</a>
 </div></div></nav>
 
 <section class="band">
@@ -170,6 +170,14 @@ footer{background:var(--fuji);color:#fff;text-align:center;font-size:14px}
 <ul class="chk" id="todo"></ul>
 <p style="margin-top:18px"><b>おじさんの家の住所</b><br>家族の LINE で送ります。</p>
 </div>
+</div>
+</section>
+
+<section class="band" id="gift">
+<div class="wrap">
+<h2>お土産を買う人</h2>
+<ul class="chk cols" id="gifts"></ul>
+<p class="note">買ったらチェック。チェックはこのスマホだけに残ります。</p>
 </div>
 </section>
 
@@ -243,13 +251,14 @@ const spots=[
 {n:"御殿場プレミアム・アウトレット",when:"1/1（金）一日",p:["1/1〜3は初売りセール。9時〜20時。","福袋は店ごとに、なくなり次第終わり。とても混むので、駐車場は早めに。"],u:"https://www.premiumoutlets.co.jp/gotemba/",l:"御殿場アウトレット公式サイト"}
 ];
 const items=["寝袋・毛布","防寒着・手袋・ニット帽","カイロ","着替え（5日分）","洗面用具・タオル","常備薬","スマホの充電器","ポータブル電源（会社のを持っていく）","ETCカード（今は軽に入っている → ハイエースへ）","飲み物・おやつ","ゴミ袋・ウェットティッシュ","おじさんへの手みやげ：馬刺し・だし醤油"];
+const gifts=["コウ：ラウワン（7人分）","コウ：なお・ちはや（2人分）","コウ：ささ・ゆい（2人分）","レイ：仲よしの4人（特別なもの）","レイ：配る用（小分けのお菓子 約20人分）","新宅さん","インリット","マサルの会社","マイの会社","山川家","つかさ（パンツ）","原本さん","須本さん","双子石さん","シェイ","和子（しょうがなし）","大士","いとこたち（多めに配れるお菓子）","興梠さん","大分の田中家（郵送でもよい）"];
 const todo=["スタッドレスに履き替え（12/28 いとこ）","さわやか：浜松の店と12/30の営業","とらや工房：1/2の営業時間","富士急：12/31の営業時間","ガソリン満タンで出発"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("days").innerHTML=days.map(x=>`<article class="day"><div class="dno"><b>${x.d}</b><span>（${x.w}）</span>${x.km?`<em>運転 ${x.km}</em>`:""}</div><div><h3>${x.t}</h3><ol>${x.items.map(i=>`<li><time>${i[0]}</time><span>${i[1]}</span></li>`).join("")}</ol>${x.memo?`<p class="note">${x.memo}</p>`:""}<div class="stay">泊まり：${x.stay.replace(/^車中泊：/,"車中泊 ／ ")}</div></div></article>`).join("");
 document.getElementById("spotlist").innerHTML=spots.map(s=>`<div class="spot"><h3>${s.n}</h3><p class="when">${s.when}</p>${s.p.map(t=>`<p>${t}</p>`).join("")}${s.u?`<p><a href="${s.u}">${s.l}</a></p>`:""}</div>`).join("");
 let saved={};try{saved=JSON.parse(localStorage.getItem("shiori-chk")||"{}")}catch(e){}
 const list=(id,arr,pre)=>{document.getElementById(id).innerHTML=arr.map((t,i)=>`<li><label><input type="checkbox" data-k="${pre}${i}" ${saved[pre+i]?"checked":""}><span>${esc(t)}</span></label></li>`).join("")};
-list("items",items,"i");list("todo",todo,"t");
+list("items",items,"i");list("gifts",gifts,"g");list("todo",todo,"t");
 const topBtn=document.getElementById("top");
 addEventListener("scroll",()=>topBtn.classList.toggle("on",scrollY>500),{passive:true});
 topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
