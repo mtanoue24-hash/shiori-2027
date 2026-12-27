@@ -77,6 +77,9 @@ h2{font-size:clamp(24px,4.5vw,32px);font-weight:900;color:var(--fuji);margin-bot
 .blank{display:inline-block;min-width:12em;border-bottom:2px solid var(--sub);color:var(--sub)}
 .tips li{margin-bottom:8px}
 footer{background:var(--fuji);color:#fff;text-align:center;font-size:14px}
+#top{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:9;width:52px;height:52px;border:0;border-radius:50%;background:var(--fuji);color:#fff;font:700 13px/1.1 "Zen Maru Gothic",sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+#top.on{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){#top{transition:none}}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 @media(max-width:600px){.day{grid-template-columns:1fr;gap:8px}.dno b{display:inline;font-size:28px;margin-right:8px}.dno em{display:inline;margin-left:8px}.route div{font-size:13px}}
 </style>
@@ -182,6 +185,7 @@ footer{background:var(--fuji);color:#fff;text-align:center;font-size:14px}
 </div>
 </section>
 
+<button id="top" type="button" aria-label="いちばん上に戻る">▲<br>上へ</button>
 <footer class="band">よい旅を。富士山の初日の出、晴れますように。</footer>
 
 <script>
@@ -246,6 +250,9 @@ document.getElementById("spotlist").innerHTML=spots.map(s=>`<div class="spot"><h
 let saved={};try{saved=JSON.parse(localStorage.getItem("shiori-chk")||"{}")}catch(e){}
 const list=(id,arr,pre)=>{document.getElementById(id).innerHTML=arr.map((t,i)=>`<li><label><input type="checkbox" data-k="${pre}${i}" ${saved[pre+i]?"checked":""}><span>${esc(t)}</span></label></li>`).join("")};
 list("items",items,"i");list("todo",todo,"t");
+const topBtn=document.getElementById("top");
+addEventListener("scroll",()=>topBtn.classList.toggle("on",scrollY>500),{passive:true});
+topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;saved[k]=e.target.checked;try{localStorage.setItem("shiori-chk",JSON.stringify(saved))}catch(err){}});
 }
 </script>
